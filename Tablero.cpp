@@ -3,8 +3,9 @@
 using namespace std;
 
 Tablero::Tablero(){
-        for(int i = 0; i<4;i++){
-        for(int j = 0; j<4;j++){
+    cout << "Tablero creado!" << endl;
+    for(int i = 0; i < 4; i++){
+        for(int j = 0; j < 4; j++){
             matriz[i][j] = '-';
         }
     }
@@ -24,7 +25,7 @@ void Tablero::print() const{
 }
 
 bool Tablero::hacerMov(int columna, char player){
-
+	return false;
 }
 
 void Tablero::deshacerMov(int columna){
@@ -32,9 +33,9 @@ void Tablero::deshacerMov(int columna){
 }
 
 bool Tablero::checkWin(char player) const{
-
+	return false;
 }
 
 bool Tablero::isFull() const{
-
+	return false;
 }
