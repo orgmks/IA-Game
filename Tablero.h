@@ -1,7 +1,5 @@
 #pragma once
 
-
-
 class Tablero
 {
 private:
@@ -20,4 +18,3 @@ public:
     bool isFull() const;
 
 };
-
