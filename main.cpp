@@ -5,28 +5,52 @@
 #include <iostream>
 using namespace std;
 
+void jugarPartida(Tablero* tablero,Jugador* jugador,Jugador* bot){
+    Jugador* jugadores[2] = { jugador, bot };
+    int turno = 0;
+
+    while (true) {
+        tablero->print();
+
+        Jugador* actual = jugadores[turno];
+        int col = actual->elegirColumna(*tablero);
+
+        if (!tablero->hacerMov(col, actual->getFicha())) {
+            cout << "Movimiento inválido, intenta de nuevo\n";
+            continue;
+        }
+
+        if (tablero->checkWin(actual->getFicha())) {
+            tablero->print();
+            cout << "Ganó el jugador " << actual->getFicha() << " !!\n";
+            break;
+        }
+
+        if (tablero->isFull()) {
+            tablero->print();
+            cout << "Empate\n";
+            break;
+        }
+
+        turno = 1 - turno;
+    }
+}
+
+
 
 int main()
 {   
     
     //Testing de creacion de humano,Bot y el Tablero!
-    
-    //Crear menu de seleccion de opciones para empezar el juego !!!!
-    Jugador* pedro = new Humano('X');
+
+    Jugador* jugador= new Humano('X');
     Jugador* bot = new Bot('O');
     
+    Tablero* tablero = new Tablero();
     
-    Tablero* juego = new Tablero();
     
-    juego->print();
-
-    juego->hacerMov(0, 'X');
-    juego->hacerMov(1, 'X');
-    juego->hacerMov(0, 'X');
-    juego->hacerMov(3,'O');
-    juego->hacerMov(3,'Z');
-    juego->hacerMov(0,'T');
+    jugarPartida(tablero,jugador,bot);
     
-    juego->print();
+    
     
 }

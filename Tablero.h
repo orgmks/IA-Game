@@ -16,5 +16,5 @@ public:
 
     bool checkWin(char player) const;
     bool isFull() const;
-
+    bool columnaLlena(int columna) const;
 };

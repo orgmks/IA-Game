@@ -90,3 +90,8 @@ bool Tablero::isFull() const{
     }
     return true;
 }
+
+bool Tablero::columnaLlena(int columna) const {
+    if (columna < 0 || columna >= col) return true;
+    return matriz[0][columna] != '-';
+}
