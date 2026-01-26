@@ -39,7 +39,14 @@ bool Tablero::hacerMov(int columna, char player){
 }
 
 void Tablero::deshacerMov(int columna){
+    if (columna < 0 || columna >= col) return;
 
+    for (int filaActual = 0; filaActual < fila; filaActual++) {
+        if (matriz[filaActual][columna] != '-') {
+            matriz[filaActual][columna] = '-';
+            return;
+        }
+    }
 }
 
 bool Tablero::checkWin(char player) const{
