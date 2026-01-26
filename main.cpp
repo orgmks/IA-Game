@@ -16,27 +16,25 @@ void jugarPartida(Tablero* tablero,Jugador* jugador,Jugador* bot){
         int col = actual->elegirColumna(*tablero);
 
         if (!tablero->hacerMov(col, actual->getFicha())) {
-            cout << "Movimiento inválido, intenta de nuevo\n";
+            cout << "Invalid Movement, Try Again\n";
             continue;
         }
 
         if (tablero->checkWin(actual->getFicha())) {
             tablero->print();
-            cout << "Ganó el jugador " << actual->getFicha() << " !!\n";
+            cout << "Player  " << actual->getFicha() << " WON !!\n";
             break;
         }
 
         if (tablero->isFull()) {
             tablero->print();
-            cout << "Empate\n";
+            cout << "Tie\n";
             break;
         }
 
         turno = 1 - turno;
     }
 }
-
-
 
 int main()
 {   

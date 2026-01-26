@@ -3,7 +3,7 @@
 using namespace std;
 
 Tablero::Tablero(){
-    cout << "Tablero creado!" << endl;
+    cout << "Created board!" << endl;
     for(int i = 0; i < 4; i++){
         for(int j = 0; j < 4; j++){
             matriz[i][j] = '-';
@@ -16,7 +16,7 @@ Tablero::~Tablero(){
 }
 
 void Tablero::print() const{
-    cout<<"Inprimiendo matriz..."<<endl;
+    cout<<"Printing Matrix..."<<endl;
     for(int i = 0; i<4;i++){
         for(int j = 0; j<4;j++){
             cout<<matriz[i][j]<<" ";

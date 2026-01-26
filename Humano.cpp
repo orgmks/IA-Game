@@ -7,7 +7,7 @@ Humano::Humano(char f) : Jugador(f) {}
 
 int Humano::elegirColumna(Tablero& tablero){
     int col;
-    cout << "Elige columna (0-3): ";
+    cout << "Choose from 0 to 3 : ";
     cin >> col;
     return col;
 }
