@@ -1,4 +1,3 @@
-#pragma once
 #include "Jugador.h"
 
 class Humano : public Jugador {
