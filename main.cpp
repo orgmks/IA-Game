@@ -10,15 +10,16 @@ void jugarPartida(Tablero* tablero,Jugador* jugador,Jugador* bot){
     int turno = 0;
 
     while (true) {
-        tablero->print();
-
+        
         Jugador* actual = jugadores[turno];
+        cout << "Turn of " << actual-> getFicha() << endl;
         int col = actual->elegirColumna(*tablero);
-
+        
         if (!tablero->hacerMov(col, actual->getFicha())) {
             cout << "Invalid Movement, Try Again\n";
             continue;
         }
+        tablero->print();
 
         if (tablero->checkWin(actual->getFicha())) {
             tablero->print();
@@ -38,11 +39,21 @@ void jugarPartida(Tablero* tablero,Jugador* jugador,Jugador* bot){
 
 int main()
 {   
-    
-    //Testing de creacion de humano,Bot y el Tablero!
+    int opcion;
+
+    cout << "=====CONNECT 4=====" << endl;
+    cout << "==Select a Option== " << endl;
+    cout << "[1]Minimax Simple" << endl;
+    cout << "[2]Minimax with Alpha-Beta" << endl;
+    cout << "Option: " << endl;
+    cin >> opcion;
+
 
     Jugador* jugador= new Humano('X');
     Jugador* bot = new Bot('O');
+    if(opcion == 2){
+        dynamic_cast<Bot*>(bot)->setAlphaBeta(true);
+    }
     
     Tablero* tablero = new Tablero();
     
