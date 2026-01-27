@@ -1,3 +1,8 @@
+TALLER 2 - ESTRUCTURA DE DATOS
+Sebastian Morgado / 19.949.049-4
+Maximiliano Olmedo / 21.657.212-2
+
+
 La obtencion del analisis de los tiempos de ejecucion para los algoritmos de 
 MINIMAX y PODA ALFA-BETA para la funcion que necesita la IA, consideracion que los tiempos de ejecucion
 se van reduciendo a medida que va avanzando el juego son los siguientes:
